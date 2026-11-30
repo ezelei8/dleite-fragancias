@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D'Leite Fragancias · Decants de perfumes en Salto</title>
-<meta name="description" content="Decants de 5 y 10 ml de perfumes árabes y de diseñador, desde $280. Retiro en Salto o envío a todo Uruguay. Pedidos por WhatsApp.">
-<meta property="og:title" content="D'Leite Fragancias · Decants desde $280">
-<meta property="og:description" content="Decants de 5 y 10 ml desde $280. Retiro en Salto o envío a todo Uruguay.">
+<meta name="description" content="Decants de 5 y 10 ml de perfumes árabes y de diseñador. Retiro en Salto o envío a todo Uruguay. Pedidos por WhatsApp.">
+<meta property="og:title" content="D'Leite Fragancias · Decants de 5 y 10 ml">
+<meta property="og:description" content="Decants de 5 y 10 ml. Retiro en Salto o envío a todo Uruguay.">
 <meta name="theme-color" content="#070B1F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -248,6 +248,7 @@ footer.site a{text-decoration:none;color:var(--mist)}
 .qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent}
 .empty{color:var(--steel);text-align:center;padding:30px 0}
 .df{border-top:1px solid var(--line);padding:16px 20px 20px;display:grid;gap:12px}
+@media (max-height:820px){.drawer{overflow-y:auto}.db{flex:none;overflow:visible}}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;color:#fff}
 .form{display:grid;gap:10px}
 .form input,.form select,.form textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;color:#fff;font:inherit;font-size:15px}
@@ -291,7 +292,7 @@ footer.site a{text-decoration:none;color:var(--mist)}
   <div class="wrap">
     <div>
       <h1><span class="l"><span>Tu próximo</span></span><span class="l"><span>perfume,</span></span><span class="l"><span>en un decant.</span></span></h1>
-      <p class="lede">Perfumes árabes y de diseñador en 5 y 10 ml, desde $280.</p>
+      <p class="lede">Perfumes árabes y de diseñador en 5 y 10 ml.</p>
       <div class="cta-row">
         <a href="#perfumes" class="btn btn-gold">Ver perfumes</a>
         <a href="#" class="btn btn-line wa-link" data-msg="Hola! Quiero consultar por los decants.">Consultar por WhatsApp</a>
@@ -391,7 +392,7 @@ footer.site a{text-decoration:none;color:var(--mist)}
 
 <section class="promos xmas" id="navidad">
   <div class="wrap">
-    <h2>Regalos de Navidad</h2>
+    <h2>Promos navideñas</h2>
     <p class="lede">Tres opciones listas para el intercambio o para regalar en familia. Elegí la tuya y te la preparamos para regalo.</p>
     <div class="rail" id="railNav"></div>
     <p class="rail-hint">Deslizá para ver las tres opciones.</p>
@@ -514,9 +515,9 @@ var PRODUCTS = [
   {id:"nightout", brand:"Afnan",       name:"9pm Night Out",            char:"Bergamota, maderas y vainilla.",                f:["intenso","dulce"], d5:350, d10:600, badge:"Volvió"},
   {id:"elixir",   brand:"Afnan",       name:"9pm Elixir",               char:"Dulce y especiado. El más profundo de la línea.",f:["dulce","intenso"], d5:280, d10:500, badge:"Nuevo"},
   {id:"dive",     brand:"Afnan",       name:"9am Dive",                 char:"Bergamota, notas acuáticas y ámbar.",           f:["fresco"],          d5:280, d10:500},
-  {id:"hawas",    brand:"Rasasi",      name:"Hawas For Him Ice",        char:"Cítricos, notas marinas y cedro.",              f:["fresco"],          d5:280, d10:500, badge:"Quedan 2", solo10:true, max:2},
+  {id:"hawas",    brand:"Rasasi",      name:"Hawas For Him Ice",        char:"Cítricos, notas marinas y cedro.",              f:["fresco"],          d5:280, d10:500, agotado:true},
   {id:"hawasv",   brand:"Rasasi",      name:"Hawas Verde",              char:"Fresco y verde. Ideal para el calor.",          f:["fresco"],          d5:280, d10:500, badge:"Nuevo"},
-  {id:"mandarin", brand:"Armaf",       name:"Odyssey Mandarin Sky",     char:"Mandarina, bergamota y maderas.",               f:["fresco"],          d5:280, d10:500},
+  {id:"mandarin", brand:"Armaf",       name:"Odyssey Mandarin Sky",     char:"Mandarina, bergamota y maderas.",               f:["fresco"],          d5:280, d10:500, badge:"Solo 10 ml", solo10:true},
   {id:"maleka",   brand:"Armaf",       name:"Club de Nuit Maleka",      char:"Bergamota, rosa y cedro.",                      f:["dulce"],           d5:280, d10:500},
   {id:"yara",     brand:"Lattafa",     name:"Yara",                     char:"Fresa, flores y vainilla.",                     f:["dulce"],           d5:280, d10:500},
   {id:"honor",    brand:"Lattafa",     name:"Bade'e Al Oud Honor & Glory", char:"Piña, oud y vainilla.",                      f:["dulce","intenso"], d5:280, d10:500, agotado:true},
@@ -527,14 +528,14 @@ var PRODUCTS = [
 
 /* Promos. pick: cuántos perfumes elige el cliente de la lista from. */
 var PROMOS = [
-  {id:"nav1b", nav:true, label:"Opción 1", name:"Dúo Hawas",      inc:"Hawas Verde + Hawas Ice: los dos frescos y cítricos", items:["hawasv","hawas"], o5:560, p5:500, o10:1000, p10:900},
-  {id:"nav2", nav:true, label:"Opción 2", name:"Regalo Clásico",  inc:"Bharara King + 212 VIP Men", items:["bharara","vip"], o5:730, p5:650, o10:1280, p10:1150},
-  {id:"nav3", nav:true, label:"Opción 3", name:"Regalo Completo", inc:"Bharara King + Hawas Verde + 212 VIP Men", items:["bharara","hawasv","vip"], o5:1010, p5:900, o10:1780, p10:1590},
+  {id:"nav1", nav:true, label:"Opción 1", name:"212 + Bharara King", inc:"212 VIP Men + Bharara King: fresco elegante y dulce intenso", items:["vip","bharara"], o5:730, p5:650, o10:1280, p10:1150},
+  {id:"nav2n", nav:true, label:"Opción 2", name:"Night Out + Dubai Night", inc:"9pm Night Out + Amber Oud Dubai Night: dos árabes para la noche", items:["nightout","dubai"], o5:700, p5:630, o10:1200, p10:1080},
+  {id:"nav3n", nav:true, label:"Opción 3", name:"212 + Private Edition", inc:"212 VIP Men + Amber Oud Private Edition: el clásico y el árabe", items:["vip","private"], o5:730, p5:650, o10:1280, p10:1150},
   {id:"amber2", name:"Dúo Amber Oud",       inc:"Private Edition y Dubai Night", items:["private","dubai"], o5:700, p5:630, o10:1200, p10:1080},
   {id:"afnan",  name:"Trío Afnan",          inc:"9am Dive, 9pm Night Out y 9pm Elixir", items:["dive","nightout","elixir"], o5:910, p5:820, o10:1600, p10:1450},
   {id:"fresco", name:"Dúo Fresco",          inc:"Mandarin Sky y Hawas Ice", items:["mandarin","hawas"], o5:560, p5:500, o10:1000, p10:900},
   {id:"noche",  name:"Dúo de Noche",        inc:"212 VIP Men y Amber Oud Dubai Night", items:["vip","dubai"], o5:730, p5:660, o10:1280, p10:1150},
-  {id:"kit",    name:"Kit Descubrimiento",  inc:"Elegí 3 perfumes en 5 ml", pick:3, from:["yara","maleka","mandarin","hawasv","dive","elixir"], o5:840, p5:750}
+  {id:"kit",    name:"Kit Descubrimiento",  inc:"Elegí 3 perfumes en 5 ml", pick:3, from:["yara","maleka","hawasv","dive","elixir"], o5:840, p5:750}
 ];
 
 /* Opiniones reales de clientes. Agregá así: {texto:"...", nombre:"Juan, Salto", perfume:"9pm Night Out"} */
